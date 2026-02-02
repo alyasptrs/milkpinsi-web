@@ -1,0 +1,397 @@
+/* --- Setup Variabel & Reset --- */
+:root {
+    --bg-pink: #FFF3F8;
+    --deep-green: #1B602F;
+    --pixel-font: 'Press Start 2P', cursive;
+    --main-font: 'Space Grotesk', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0; padding: 0;
+    font-family: var(--main-font);
+    background-color: var(--bg-pink);
+    color: var(--deep-green);
+    background-image: 
+        radial-gradient(var(--deep-green) 1px, transparent 1px),
+        radial-gradient(var(--deep-green) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    overflow-x: hidden;
+    cursor: crosshair; /* Kursor Y2K */
+}
+
+a, button { cursor: pointer; }
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; position: relative; }
+.pixel-text { font-family: var(--pixel-font); margin-top: 0; }
+
+/* --- Navbar & Logo --- */
+nav {
+    display: flex; justify-content: space-between; align-items: center; padding: 20px 0;
+}
+.logo {
+    display: flex; align-items: center; gap: 15px;
+    font-family: var(--pixel-font); font-size: 1.5rem; font-weight: bold;
+    color:#FF69B4 ;
+}
+.logo-img {
+    /* TINGGI LOGO DIPERBESAR dari 50px menjadi 90px */
+    height: 90px;
+    width: auto; /* Lebar akan menyesuaikan otomatis agar tidak gepeng */
+    border: 3px solid var(--deep-green);
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+.logo-img:hover { transform: rotate(-10deg) scale(1.1); }
+
+/* --- UI Components --- */
+.retro-window {
+    background: #fff;
+    border: 4px solid #FF69B4;
+    box-shadow: 8px 8px 0px #FFADC9;
+    margin-bottom: 40px;
+}
+.window-bar {
+    background: #FF69B4; color: var(--bg-pink);
+    padding: 5px 10px; font-family: var(--pixel-font); font-size: 0.8rem;
+    display: flex; justify-content: space-between;
+    border-bottom: 4px solid #FF69B4;
+}
+.window-content { padding: 30px; }
+
+.btn-brutal {
+    display: inline-block;
+    background: var(--deep-green); color: var(--bg-pink);
+    text-decoration: none; padding: 15px 25px;
+    font-weight: bold; font-family: var(--pixel-font); font-size: 0.9rem;
+    border: 3px solid var(--deep-green);
+    box-shadow: 4px 4px 0px #000;
+    transition: all 0.1s ease; text-transform: uppercase;
+}
+.btn-brutal:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
+.btn-brutal:active { transform: translate(4px, 4px); box-shadow: none; }
+
+/* --- Marquee --- */
+.marquee-container {
+    background: var(--deep-green); color: var(--bg-pink);
+    padding: 10px 0; border-bottom: 3px solid var(--deep-green);
+    font-family: var(--pixel-font); font-size: 0.8rem;
+    white-space: nowrap; overflow: hidden;
+}
+.marquee-content {
+    display: inline-block; padding-left: 100%;
+    animation: marquee 20s linear infinite;
+}
+@keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+/* --- Hero --- */
+.hero { text-align: center; padding: 60px 20px; position: relative; }
+h1.hero-title {
+    font-family: var(--pixel-font); font-size: 3rem; line-height: 1.2;
+    text-shadow: 3px 3px 0px #fff, 5px 5px 0px var(--deep-green); margin-bottom: 20px;
+}
+.hero-subtitle { font-size: 1.5rem; margin-bottom: 40px; font-weight: bold; }
+.star-sticker { position: absolute; font-size: 3rem; color: var(--deep-green); z-index: -1; }
+.s1 { top: 10%; left: 5%; transform: rotate(-15deg); }
+.s2 { bottom: 20%; right: 10%; transform: rotate(20deg); color: #ff69b4; }
+
+/* --- About Section (Carousel) --- */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+.status-badge { background: var(--deep-green); color: var(--bg-pink); padding: 5px; font-family: var(--pixel-font); font-size: 0.7rem; }
+
+.about-img-frame {
+    border: 4px dashed var(--deep-green); padding: 10px;
+    transform: rotate(-3deg); background: #fff;
+    /* Agar carousel tetap rapi */
+    width: 100%; height: 300px; 
+    position: relative;
+}
+
+/* CAROUSEL STYLES */
+.carousel-container {
+    width: 100%; height: 100%;
+    position: relative; overflow: hidden;
+    border: 2px solid var(--deep-green);
+}
+.carousel-slide {
+    width: 100%; height: 100%; object-fit: cover;
+    display: none; /* Default hidden */
+}
+/* Animasi Fade */
+.fade { animation-name: fade; animation-duration: 1.5s; }
+@keyframes fade { from {opacity: .4} to {opacity: 1} }
+
+
+/* --- PRICE LIST (RECEIPT STYLE) --- */
+.receipt-paper {
+    background: #fff;
+    width: 100%; max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    font-family: 'Courier New', Courier, monospace; /* Font struk */
+    position: relative;
+}
+/* Efek Bergerigi di bawah kertas */
+.receipt-paper::after {
+    content: ""; position: absolute; bottom: -10px; left: 0; width: 100%; height: 20px;
+    background: linear-gradient(45deg, transparent 33.333%, #fff 33.333%, #fff 66.667%, transparent 66.667%), 
+                linear-gradient(-45deg, transparent 33.333%, #fff 33.333%, #fff 66.667%, transparent 66.667%);
+    background-size: 20px 40px;
+}
+.receipt-header, .receipt-footer { text-align: center; margin-bottom: 20px; }
+.receipt-item {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 10px; font-weight: bold;
+}
+.dots { flex: 1; border-bottom: 2px dotted #000; margin: 0 5px; position: relative; bottom: 4px; }
+.section-title {
+    font-family: var(--pixel-font); text-align: center;
+    font-size: 2rem; margin-bottom: 40px;
+    text-decoration: underline wavy var(--deep-green);
+}
+
+/* --- Products --- */
+.product-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px; padding: 20px; background-color: #fff;
+    border: 4px dotted var(--deep-green);
+}
+.product-card { text-align: center; position: relative; transition: 0.3s; }
+.product-card:hover { transform: scale(1.05); z-index: 2; }
+.rotate-right { transform: rotate(2deg); }
+
+.product-img {
+    width: 100%; height: 250px; object-fit: cover;
+    border-radius: 20px; border: 3px solid var(--deep-green);
+    background: #eee; box-shadow: 3px 3px 0px var(--deep-green);
+}
+.product-title { font-family: var(--pixel-font); margin-top: 15px; font-size: 1rem; }
+.product-price {
+    font-weight: bold; font-size: 1.2rem;
+    background: var(--deep-green); color: var(--bg-pink);
+    display: inline-block; padding: 5px 10px; margin-top: 5px;
+}
+
+/* --- Footer & Email --- */
+.email-popup {
+    text-align: center;
+    background-image: linear-gradient(45deg, #FFF3F8 25%, transparent 25%), linear-gradient(-45deg, #FFF3F8 25%, transparent 25%);
+    background-size: 20px 20px; background-color: #fff;
+}
+.retro-input {
+    width: 70%; padding: 15px; border: 3px inset var(--deep-green);
+    background: #eee; font-family: var(--pixel-font); outline: none;
+}
+footer {
+    text-align: center; padding: 40px; font-family: var(--pixel-font);
+    font-size: 0.8rem; margin-top: 50px; border-top: 4px double var(--deep-green);
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    h1.hero-title { font-size: 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .retro-input { width: 100%; }
+    .star-sticker { display: none; }
+}
+
+/* Update CSS Navbar agar berjejer ke samping */
+.nav-menu {
+    display: flex;
+    gap: 30px; /* Jarak antar menu */
+    list-style: none; /* Hilangkan titik bullet */
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: var(--deep-green);
+    font-family: var(--pixel-font);
+    font-size: 0.8rem; /* Ukuran font pixel */
+    text-transform: uppercase;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* Efek saat kursor diarahkan ke menu (Hover) */
+.nav-menu li a:hover {
+    color: #ff69b4; /* Berubah jadi pink */
+    text-shadow: 2px 2px 0px var(--deep-green); /* Efek bayangan retro */
+    text-decoration: underline wavy var(--deep-green); /* Garis bawah gelombang */
+}
+
+/* Agar Responsif di HP (Menu jadi turun ke bawah logo) */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .nav-menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* --- UPDATE NAVIGASI & MUSIK BUTTON --- */
+
+/* 1. Wrapper Kanan (Menu + Tombol) */
+.nav-right-side {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Jarak antara teks menu terakhir dengan tombol musik */
+}
+
+/* 2. Gaya Tombol Musik Pixel */
+.music-toggle {
+    background: #FF69B4; /* Pink cerah */
+    color: #FFF;
+    font-family: var(--pixel-font);
+    font-size: 0.7rem;
+    padding: 10px 15px;
+    border: 3px solid var(--deep-green);
+    /* Efek bayangan keras 3D */
+    box-shadow: 4px 4px 0px var(--deep-green);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    min-width: 90px; /* Agar ukuran tombol stabil saat teks berubah */
+}
+
+/* Efek saat tombol disentuh/hover */
+.music-toggle:hover {
+    transform: translate(-2px, -2px); /* Naik sedikit */
+    box-shadow: 6px 6px 0px var(--deep-green); /* Bayangan memanjang */
+}
+
+/* Efek saat tombol ditekan (klik) */
+.music-toggle:active {
+    transform: translate(2px, 2px); /* Turun */
+    box-shadow: 2px 2px 0px var(--deep-green); /* Bayangan memendek */
+}
+
+/* Kelas tambahan saat musik nyala (opsional, untuk visual feedback) */
+.music-playing {
+    background: #25D366 !important; /* Jadi hijau saat nyala */
+    box-shadow: inset 3px 3px 0px rgba(0,0,0,0.2) !important; /* Efek tombol tertekan ke dalam */
+    transform: translate(2px, 2px) !important;
+}
+
+/* --- UPDATE RESPONSIF (HP) --- */
+@media (max-width: 768px) {
+    /* Di HP, susun logo, menu, dan tombol ke bawah */
+    .nav-right-side {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .nav-menu {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* --- UPDATE BAGIAN INI DI STYLE.CSS --- */
+
+.product-grid {
+    /* UBAH DARI GRID KE FLEX AGAR BISA RATA TENGAH */
+    display: flex;
+    flex-wrap: wrap;       /* Agar kalau penuh dia turun ke bawah */
+    justify-content: center; /* KUNCI: Membuat semua item (termasuk baris bawah) jadi di tengah */
+    gap: 40px;
+    padding: 20px;
+    background-color: #fff;
+    border: 4px dotted var(--deep-green);
+}
+
+.product-card {
+    text-align: center;
+    position: relative;
+    transition: 0.3s;
+    height: auto;
+    padding-bottom: 20px;
+    
+    /* TAMBAHKAN INI: Tentukan lebar kartu karena kita pakai Flexbox */
+    width: 280px;  /* Lebar kartu yang pas */
+    flex-shrink: 0; /* Agar kartu tidak mengecil paksa */
+}
+
+/* --- TESTIMONI (CHAT BUBBLE STYLE) --- */
+
+.testimonials-section {
+    margin-top: 60px;
+    padding: 0 20px;
+}
+
+.chat-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Kotak Chat Dasar */
+.chat-bubble {
+    max-width: 80%;
+    padding: 15px 20px;
+    position: relative;
+    border: 3px solid var(--deep-green);
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+    background: #fff;
+    font-family: var(--main-font);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Gaya Chat Kiri (Orang Lain) */
+.chat-bubble.left {
+    align-self: flex-start;
+    border-radius: 20px 20px 20px 0; /* Lancip di kiri bawah */
+    background-color: #fff;
+}
+
+/* Gaya Chat Kanan (Admin/Balasan/User Lain) */
+.chat-bubble.right {
+    align-self: flex-end;
+    border-radius: 20px 20px 0 20px; /* Lancip di kanan bawah */
+    background-color: #e6fffa; /* Sedikit hijau muda */
+    text-align: right;
+}
+
+/* Header Chat (Avatar + Nama) */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-family: var(--pixel-font);
+    font-size: 0.7rem;
+    color: var(--deep-green);
+}
+
+/* Khusus header kanan agar avatar di sebelah kanan */
+.chat-bubble.right .chat-header {
+    justify-content: flex-end;
+}
+
+/* Avatar Bulat */
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--deep-green);
+}
+
+/* Efek Hover di Chat Bubble */
+.chat-bubble:hover {
+    transform: scale(1.02);
+    transition: 0.3s;
+    box-shadow: 7px 7px 0px #FF69B4; /* Bayangan jadi pink pas disentuh */
+}
